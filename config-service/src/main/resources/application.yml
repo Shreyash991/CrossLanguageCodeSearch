@@ -1,0 +1,61 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: config-service
+  
+  # Spring Cloud Config Server
+  cloud:
+    config:
+      server:
+        git:
+          uri: file://${user.home}/config-repo
+          default-label: main
+        health:
+          repositories:
+            config:
+              label: main
+              name: config
+              profiles: default
+
+# AWS Configuration
+aws:
+  region: ${AWS_REGION:us-east-1}
+  parameter-store:
+    prefix: ${AWS_PARAMETER_PREFIX:/cross-lang-mapper}
+
+# Management and Monitoring
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,env,configprops
+  endpoint:
+    health:
+      show-details: always
+  info:
+    env:
+      enabled: true
+
+# Application Information
+info:
+  app:
+    name: AWS Configuration Service
+    description: Centralized configuration management with AWS Parameter Store
+    version: 1.0.0
+    features:
+      - AWS Systems Manager Parameter Store Integration
+      - Centralized Configuration Management
+      - Environment-specific Configurations
+      - Secure Secrets Management
+      - Real-time Configuration Updates
+      - RESTful Configuration APIs
+
+# Logging
+logging:
+  level:
+    com.crosslang.config: INFO
+    software.amazon.awssdk: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"

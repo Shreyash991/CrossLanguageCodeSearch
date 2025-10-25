@@ -1,0 +1,30 @@
+# Environment files
+.env
+
+# Node.js
+node_modules/
+
+# Java/Maven
+target/
+*.log
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Database files
+*.db
+*.mv.db
+*.trace.db
+data/
+
+# Build outputs
+build/
+dist/
+
+# Logs
+logs/
